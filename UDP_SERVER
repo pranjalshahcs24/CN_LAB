@@ -1,0 +1,25 @@
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+s.bind(('localhost', 12345))
+
+print("UDP Server waiting...")
+
+while True:
+    data, addr = s.recvfrom(1024)
+    msg = data.decode()
+
+    print("Client:", msg)
+
+    if msg.lower() == "exit":
+        break
+
+    reply = input("Server: ")
+    s.sendto(reply.encode(), addr)
+
+    if reply.lower() == "exit":
+        break
+
+s.close()
