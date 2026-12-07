@@ -1,0 +1,35 @@
+def leaky_bucket():
+    bucket_size = int(input("Enter bucket size: "))
+    output_rate = int(input("Enter output rate: "))
+    n = int(input("Enter number of packets: "))
+
+    water = 0
+
+    for i in range(n):
+        packet = int(input(f"Enter packet {i+1} size: "))
+
+        print(f"\nPacket {i+1}: {packet}")
+
+        if water + packet <= bucket_size:
+            water += packet
+            print("Packet accepted")
+        else:
+            print("Packet dropped (Bucket overflow)")
+
+        print("Water in bucket:", water)
+
+        if water > 0:
+            sent = min(water, output_rate)
+            water -= sent
+            print("Packets sent:", sent)
+
+        print("Remaining water:", water)
+
+    while water > 0:
+        sent = min(water, output_rate)
+        water -= sent
+        print("\nPackets sent:", sent)
+        print("Remaining water:", water)
+
+
+leaky_bucket()
